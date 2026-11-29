@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juanjo Clausell Films</title>
+<meta name="description" content="Juanjo Clausell, producción cinematográfica desde Castelló. Documentales y cortometrajes: Ama Dablam y Anori.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small independent production company presenting its two films, calm and cinematic
+   IDEA a festival press kit: each film gets its own pliego in the colours of its poster
+   PICTURE opening diptych of the two films (Himalayan summit at dusk / polar ice), later full-bleed stills and posters
+   COLOUR white ground and near-black ink; Ama Dablam = sky blue #1d4f8f with alpenglow #f28a1e; Anori = ice #e8f1f5 with tent yellow #f5b400
+   TYPE Barlow Condensed (the posters' lettering) for display + Barlow for text
+   LAYOUT laptop: nav, diptych 60vh with name over it, then film bands (poster | text + credits), gallery, about, contact; phone: everything stacks, poster above text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#16181b,#eceef0);--mute:light-dark(#5b6168,#a3a9b0);--line:light-dark(#e3e5e8,#2a2e33);--soft:light-dark(#f4f5f6,#1a1d20);--sky:#1d4f8f;--glow:#f28a1e;--ice:light-dark(#e8f1f5,#0f1d24);--ice-ink:light-dark(#0b2530,#e3f0f5);--tent:#f5b400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.brand span{font-weight:300;color:var(--mute)}
+nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:500;font-size:15.5px;padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--glow)}
+/* hero diptych */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:clamp(420px,68vh,720px);background:#0d1117}
+.hero a{position:relative;display:block;overflow:hidden;text-decoration:none;color:#fff}
+.hero img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.hero a:hover img{transform:scale(1.04)}
+.hero a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%)}
+.hero .cap{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(18px,3vw,36px);z-index:2;right:16px}
+.hero .cap b{display:block;font:600 clamp(34px,5vw,64px)/1 "Barlow Condensed",sans-serif}
+.hero .cap small{font-size:15px;opacity:.9}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.intro h1{font-size:clamp(40px,6vw,72px);font-weight:600}
+.intro h1 span{display:block;font-weight:300;color:var(--mute)}
+.intro p{margin:0;color:var(--mute);font-size:17px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);padding-top:24px}
+.stats b{display:block;font:600 clamp(36px,4.6vw,56px)/1 "Barlow Condensed",sans-serif}
+.stats span{color:var(--mute);font-size:15px}
+/* film bands */
+.film{color:#fff}
+.film.ama{background:var(--sky)}
+.film.ano{background:var(--ice);color:var(--ice-ink)}
+.film .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.poster{position:sticky;top:84px}
+.poster img{width:100%;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.kicker{font-size:15px;font-weight:600;margin:0 0 10px}
+.ama .kicker{color:var(--glow)}
+.ano .kicker{color:light-dark(#9a6a00,var(--tent))}
+.film h2{font-size:clamp(52px,8vw,104px);font-weight:600;letter-spacing:-.02em}
+.tagline{font:300 clamp(20px,2.2vw,26px)/1.3 "Barlow Condensed",sans-serif;margin:10px 0 26px;opacity:.92}
+.syn p{margin:0 0 14px;max-width:64ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:1px;margin:28px 0;background:currentColor;border:1px solid currentColor}
+.ama .facts{color:rgba(255,255,255,.28)}
+.ano .facts{color:color-mix(in srgb,var(--ice-ink) 22%,transparent)}
+.facts div{background:var(--fbg);padding:12px 14px}
+.ama .facts div{--fbg:var(--sky);color:#fff}
+.ano .facts div{--fbg:var(--ice);color:var(--ice-ink)}
+.facts dt{font-size:13.5px;opacity:.75}
+.facts dd{margin:2px 0 0;font:500 21px/1.15 "Barlow Condensed",sans-serif}
+.credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;margin:0}
+.credits div{padding:9px 0;border-top:1px solid rgba(127,127,127,.35)}
+.credits dt{font-size:13.5px;opacity:.75}
+.credits dd{margin:0;font-weight:500}
+.director{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;margin-top:32px;padding:16px;border-radius:4px}
+.ama .director{background:rgba(255,255,255,.08)}
+.ano .director{background:color-mix(in srgb,var(--ice-ink) 6%,transparent)}
+.director img{width:132px;height:132px;object-fit:cover;border-radius:50%}
+.director h3{font-size:30px;font-weight:600}
+.director p{margin:4px 0 0;font-size:15.5px;opacity:.9}
+.funding{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:18px;border-top:1px solid rgba(127,127,127,.35);font-size:13.5px;opacity:.9}
+.funding img{height:34px;width:auto}
+.ano .funding .w,.ama .funding .k{display:none}
+.funding p{margin:0;max-width:56ch}
+/* stills */
+.still{position:relative;height:clamp(260px,46vw,620px);overflow:hidden}
+.still img{width:100%;height:100%;object-fit:cover}
+.still figcaption{position:absolute;left:max(5vw,16px);bottom:18px;color:#fff;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+/* gallery */
+.gal{background:var(--ice);color:var(--ice-ink);padding-top:0}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.gal-ama{background:var(--sky);color:#fff}
+.gal-head h3{font-size:34px;font-weight:600}
+.btns{display:flex;gap:8px}
+.btns button{width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.btns button:hover{background:var(--tent);border-color:var(--tent);color:#111}
+.btns button:focus-visible,.track button:focus-visible{outline:3px solid var(--tent);outline-offset:3px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.track button{flex:0 0 auto;scroll-snap-align:start;padding:0;border:0;background:none;cursor:zoom-in;height:clamp(220px,32vw,380px)}
+.track img{height:100%;width:auto;object-fit:cover}
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
+dialog::backdrop{background:rgba(5,8,12,.92)}
+dialog img{max-width:94vw;max-height:84vh;width:auto;margin:auto}
+dialog p{color:#fff;text-align:center;font-size:15px;margin:10px 0 0}
+dialog form{position:fixed;top:14px;right:14px}
+dialog form button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+/* about + contact */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about h2,.contact h2{font-size:clamp(36px,4.6vw,56px);font-weight:600;margin-bottom:16px}
+.about p{margin:0 0 14px;color:var(--mute);max-width:60ch}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps b{font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:600}
+.steps span{color:var(--mute)}
+.contact{background:var(--soft)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.contact p{color:var(--mute);margin:0 0 12px}
+form.c{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,textarea{font:16px Barlow,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--sky);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mute)}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.send{justify-self:start;padding:13px 26px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);font:600 16px Barlow,sans-serif;cursor:pointer;min-height:46px}
+.send:hover{background:var(--sky);color:#fff}
+.mail a{font-size:22px;font-weight:600;color:var(--ink);text-underline-offset:4px}
+#msg{min-height:1.4em;margin:0;font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px max(5vw,16px)}
+footer a{text-decoration:none;margin-left:18px}
+/* previous work */
+.prev{background:var(--soft)}
+.prev h2{font-size:clamp(36px,4.6vw,56px);font-weight:600;margin-bottom:10px}
+.prev .lead{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.works li{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.works .yr{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.works h3{font-size:27px;font-weight:600;line-height:1.1;margin:0}
+.works .by{font-size:15px;margin:0}
+.works .note{font-size:15px;color:var(--mute);margin:4px 0 0}
+.others{margin:26px 0 0;color:var(--mute);font-size:15px;max-width:90ch}
+.others b{color:var(--ink);font-weight:600}
+@media(max-width:860px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.works{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.film .wrap,.about,.contact .wrap,.intro{grid-template-columns:minmax(0,1fr)}.poster{position:static;max-width:380px}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);height:auto}.hero a{height:46vh;min-height:260px}.credits{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}.director{grid-template-columns:88px minmax(0,1fr)}.director img{width:88px;height:88px}nav ul{gap:18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}nav ul a{white-space:nowrap;padding:6px 0}nav li{flex:0 0 auto}footer a{margin:0 16px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero img{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="wrap">
+  <a class="brand" href="#inicio">Juanjo Clausell <span>Films</span></a>
+  <ul>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#ama-dablam">Ama Dablam</a></li>
+    <li><a href="#anori">Anori</a></li>
+    <li><a href="#trayectoria">Trayectoria</a></li>
+    <li><a href="#productora">La productora</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</div></nav>
+
+<header id="inicio" class="hero" aria-label="Películas en curso">
+  <a href="#ama-dablam"><img src="img/ama-dablam-cumbre.jpg" alt="Cumbre del Ama Dablam iluminada por el sol del atardecer"><span class="cap"><b>Ama Dablam</b><small>Documental · Himalaya, Nepal</small></span></a>
+  <a href="#anori"><img src="img/anori-dye3.jpg" alt="Cuatro expedicionarios caminan a contraluz hacia la cúpula de la base DYE-3 en el hielo de Groenlandia"><span class="cap"><b>Anori</b><small>Documental · Groenlandia</small></span></a>
+</header>
+
+<section id="proyectos" class="band"><div class="wrap">
+  <div class="intro">
+    <h1>Producción cinematográfica <span>Narrativas con identidad</span></h1>
+    <p>Producimos documentales y cortometrajes desde Castelló. Ahora trabajamos en dos películas que nos llevan a dos extremos del planeta: la cumbre del Ama Dablam, en el Himalaya, y el casquete polar de Groenlandia.</p>
+  </div>
+  <div class="stats">
+    <div><b>17</b><span>proyectos completados</span></div>
+    <div><b>+100</b><span>selecciones y premios</span></div>
+    <div><b>15</b><span>años de experiencia</span></div>
+  </div>
+</div></section>
+
+<section id="ama-dablam" class="film ama band" aria-labelledby="t-ama"><div class="wrap">
+  <div class="poster"><img src="img/cartel-ama-dablam.jpg" alt="Cartel de Ama Dablam: la cumbre iluminada de naranja sobre un cielo azul" ></div>
+  <div>
+    <p class="kicker">Documental · Postproducción finalizada</p>
+    <h2 id="t-ama">Ama Dablam</h2>
+    <p class="tagline">La montaña más bella del Himalaya, vista desde quienes la habitan.</p>
+    <div class="syn">
+      <p>Un grupo de alpinistas experimentados se prepara para esta expedición con un doble objetivo: coronar la montaña más bonita y simbólica del mundo y hacer un viaje de introspección y descubrimiento.</p>
+      <p>La preparación del viaje llega acompañada de la reflexión sobre la razón de ser del alpinismo. La aproximación a la montaña viene de la mano de un acercamiento al pueblo sherpa. La complicada escalada llega con las reflexiones sobre los miedos y las ambiciones, y la coronación se subraya con una entrevista al guía sherpa, el espejo más cristalino para un alpinista en el Himalaya.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Duración</dt><dd>59' 47"</dd></div>
+      <div><dt>Año</dt><dd>2026</dd></div>
+      <div><dt>Rodaje</dt><dd>Nepal · España</dd></div>
+      <div><dt>Versión original</dt><dd>Valenciano</dd></div>
+    </dl>
+    <dl class="credits">
+      <div><dt>Dirección</dt><dd>Carlos Pitarch</dd></div>
+      <div><dt>Guion</dt><dd>Antoni Castelló</dd></div>
+      <div><dt>Producción</dt><dd>Juan José Clausell Gamón</dd></div>
+      <div><dt>Producción ejecutiva</dt><dd>Edgar Bernad, Marja Jankovic, Antoni Castelló</dd></div>
+      <div><dt>Dirección de fotografía</dt><dd>Carlos Pitarch</dd></div>
+      <div><dt>Música original</dt><dd>Vincent Barrière</dd></div>
+      <div><dt>Voz en off</dt><dd>Jordi Ballester</dd></div>
+      <div><dt>Dirección de producción</dt><dd>Marja Jankovic</dd></div>
+      <div><dt>Alpinistas</dt><dd>Carlos Pitarch, Manu Renau, José Manuel Zapata, Óscar Cardo, Javier Paz, Manuel Castillo</dd></div>
+      <div><dt>Sherpas</dt><dd>Lhakpa Sherpa (Sonam), Dipen Bhote Sherpa, Dorchi Wangdak Bhote Sherpa</dd></div>
+    </dl>
+    <div class="director">
+      <img src="img/carlos.jpg" alt="Retrato de Carlos Pitarch en un pinar" >
+      <div><p class="kicker" style="margin:0">Dirección</p><h3>Carlos Pitarch</h3><p>Director y director de fotografía de <i>Ama Dablam</i>, y alpinista de la expedición. También firma la dirección de fotografía de <i>Anori</i>.</p></div>
+    </div>
+    <div class="funding">
+      <img class="w" src="img/ivc-blanco.png" alt="Generalitat Valenciana · Institut Valencià de Cultura">
+      <p>Con la financiación del Institut Valencià de Cultura. Ayudas a la producción de obras audiovisuales 2024 · Expediente FAU-DOCU-24-019.</p>
+    </div>
+  </div>
+</div></section>
+
+<figure class="still" style="margin:0"><img src="img/ama-campamento.jpg" alt="Tiendas amarillas del campamento sobre la arista rocosa del Ama Dablam, vistas desde el aire"><figcaption>Ama Dablam · Campamento en la arista</figcaption></figure>
+
+<section class="gal gal-ama band" aria-labelledby="t-gal-ama"><div class="wrap">
+  <div class="gal-head" style="padding-top:clamp(28px,4vw,48px)">
+    <h3 id="t-gal-ama">Ama Dablam, en imágenes</h3>
+    <div class="btns"><button type="button" data-dir="-1" aria-label="Foto anterior">←</button><button type="button" data-dir="1" aria-label="Foto siguiente">→</button></div>
+  </div>
+  <div class="track" data-set="ama" tabindex="0" aria-label="Galería de fotos de Ama Dablam"></div>
+</div></section>
+
+<section id="anori" class="film ano band" aria-labelledby="t-ano"><div class="wrap">
+  <div class="poster"><img src="img/cartel-anori.jpg" alt="Cartel de Anori: los trineos-tienda amarillos de la expedición sobre la nieve" ></div>
+  <div>
+    <p class="kicker">Largometraje documental · Postproducción finalizada</p>
+    <h2 id="t-ano">Anori</h2>
+    <p class="tagline">1.016 kilómetros sobre el hielo de Groenlandia, movidos solo por el viento.</p>
+    <div class="syn">
+      <p>Seis expedicionarios se adentran en el casquete polar de Groenlandia a bordo de un trineo de viento: un vehículo de madera y cuerda inspirado en los trineos inuit y movido solo por la fuerza de una cometa. Su objetivo es completar, sin emisiones, la circunnavegación del sur del casquete glaciar, llegar a la base de radar abandonada DYE-3, vestigio de la Guerra Fría, y llevar a cabo dos proyectos científicos: uno que estudia los microorganismos que viajan en el aire polar y otro que ensaya, en el hielo, la detección de la vida que algún día se buscará en Marte.</p>
+      <p>Pero el hielo impone sus propias reglas. Un helicóptero que no llega los deja aislados con comida para dos días; las tormentas los mantienen inmovilizados durante jornadas enteras, y el viento, el único motor del que disponen, falta cuando más lo necesitan. Tras 37 días y 1.016 kilómetros, la expedición encuentra lo que nadie esperaba: un nunatak, una montaña de roca que emerge del hielo lejos de la costa. Una isla nueva que es a la vez un descubrimiento y una advertencia sobre el deshielo del Ártico.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Duración</dt><dd>69' 08"</dd></div>
+      <div><dt>Año</dt><dd>2026</dd></div>
+      <div><dt>Rodaje</dt><dd>Groenlandia · España</dd></div>
+      <div><dt>Versión original</dt><dd>Valenciano</dd></div>
+    </dl>
+    <dl class="credits">
+      <div><dt>Dirección</dt><dd>Marja Jankovic</dd></div>
+      <div><dt>Guion</dt><dd>Alfonso Amador</dd></div>
+      <div><dt>Producción</dt><dd>Juan José Clausell Gamón</dd></div>
+      <div><dt>Producción ejecutiva</dt><dd>Edgar Bernad, Carlos Pitarch</dd></div>
+      <div><dt>Dirección de fotografía</dt><dd>Carlos Pitarch</dd></div>
+      <div><dt>Música original</dt><dd>Andrei Surotdinov</dd></div>
+      <div><dt>Voz en off</dt><dd>Rayco García</dd></div>
+      <div><dt>Dirección de producción</dt><dd>Marja Jankovic</dd></div>
+      <div style="grid-column:1/-1"><dt>Exploradores</dt><dd>Carlos Pitarch, Ramon Larramendi, Marcus Tobia, Begoña Hernández, Juanma Sotillos, Lucía Hortal</dd></div>
+    </dl>
+    <div class="director">
+      <img src="img/marja.jpg" alt="Retrato de Marja Jankovic" >
+      <div><p class="kicker" style="margin:0">Dirección</p><h3>Marja Jankovic</h3><p>Directora de <i>Anori</i> y directora de producción de <i>Anori</i> y <i>Ama Dablam</i>.</p></div>
+    </div>
+    <div class="funding">
+      <img class="k" src="img/ivc-negro.png" alt="Generalitat Valenciana · Institut Valencià de Cultura">
+      <p>Con la financiación del Institut Valencià de Cultura. Ayudas a la producción de obras audiovisuales 2024 · Expediente FAU-DOLA-24-005.</p>
+    </div>
+  </div>
+</div></section>
+
+<figure class="still" style="margin:0"><img src="img/anori-nunatak.jpg" alt="Campamento de la expedición junto a un pico de roca envuelto en niebla" ><figcaption>Anori · Campamento en el hielo</figcaption></figure>
+
+<section class="gal band" aria-labelledby="t-gal"><div class="wrap">
+  <div class="gal-head" style="padding-top:clamp(28px,4vw,48px)">
+    <h3 id="t-gal">Anori, en imágenes</h3>
+    <div class="btns"><button type="button" data-dir="-1" aria-label="Foto anterior">←</button><button type="button" data-dir="1" aria-label="Foto siguiente">→</button></div>
+  </div>
+  <div class="track" data-set="ano" tabindex="0" aria-label="Galería de fotos de Anori"></div>
+</div></section>
+
+<section id="trayectoria" class="prev band" aria-labelledby="t-prev"><div class="wrap">
+  <h2 id="t-prev">Producciones anteriores</h2>
+  <p class="lead">Ama Dablam y Anori llegan después de más de quince producciones, entre documentales y ficción.</p>
+  <ul class="works">
+    <li><span class="yr">2024 · Cortometraje documental</span><h3>JereJef (gracias)</h3><p class="by">de Aïda Antonino i Queralt</p><p class="note">Con ayuda del IVC a la producción de cortometraje documental.</p></li>
+    <li><span class="yr">2024 · Documental</span><h3>Islandia sobre dos ruedas</h3><p class="by">de Carlos Pitarch</p><p class="note">Emitido en TV Castelló.</p></li>
+    <li><span class="yr">2023 · Cortometraje documental</span><h3>Tea &amp; Rock</h3><p class="by">de Yolanda Arnau</p><p class="note">Con ayuda del IVC a la producción de cortometraje documental.</p></li>
+    <li><span class="yr">2021 · Largometraje documental</span><h3>La Vida en Blau</h3><p class="by">de Yolanda Arnau</p><p class="note">Estrenado por À Punt con motivo del Día Internacional del Autismo.</p></li>
+    <li><span class="yr">2021 · Cortometraje de ficción</span><h3>Como cualquier otro</h3><p class="by">de Sergi González</p><p class="note">Más de 70 selecciones. Colón de Plata en el Festival de Cine Iberoamericano de Huelva.</p></li>
+    <li><span class="yr">2018 · Cortometraje de ficción</span><h3>Será nuestro secreto</h3><p class="by">de Sergi González</p><p class="note">Más de 80 selecciones y 16 premios en festivales nacionales e internacionales.</p></li>
+  </ul>
+</div></section>
+
+<section id="productora" class="band"><div class="wrap about">
+  <div>
+    <h2>De la idea a la pantalla</h2>
+    <p>Juanjo Clausell es una productora de Castelló con experiencia en producción audiovisual y cine documental. Acompañamos cada proyecto en todas sus fases, desde el guion hasta su exhibición en festivales, y trabajamos para que cada película sea excepcional.</p>
+    <p>Nos interesan las historias que cuentan algo del mundo desde un lugar propio: la montaña, el hielo, las personas que los habitan y los que llegan de fuera.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Desarrollo</b><span>Guion, investigación y financiación del proyecto.</span></li>
+    <li><b>Producción</b><span>Rodaje en cualquier entorno, también en condiciones extremas.</span></li>
+    <li><b>Postproducción</b><span>Montaje, etalonaje, sonido, subtitulado y accesibilidad.</span></li>
+    <li><b>Distribución</b><span>Festivales, salas y plataformas.</span></li>
+  </ol>
+</div></section>
+
+<section id="contacto" class="contact band"><div class="wrap">
+  <div>
+    <h2>Ponte en contacto</h2>
+    <p>¿Programas un festival, una sala o un ciclo? ¿Quieres saber más de Ama Dablam o de Anori? Escríbenos y te respondemos.</p>
+    <p class="mail"><a href="mailto:jclaugam@hotmail.com">jclaugam@hotmail.com</a></p>
+  </div>
+  <form class="c" id="form" novalidate>
+    <label for="f-nombre">Nombre *<input id="f-nombre" name="nombre" autocomplete="name" required></label>
+    <label for="f-email">Correo electrónico *<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label for="f-msg">Mensaje<textarea id="f-msg" name="mensaje" rows="5"></textarea></label>
+    <label class="chk" for="f-ok"><input id="f-ok" type="checkbox" required><span>Acepto que se almacenen y traten mis datos para responder a este mensaje. Puedo retirar el consentimiento en cualquier momento.</span></label>
+    <button class="send" type="submit">Enviar</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© Juan José Clausell, 2026. Tots els drets reservats.</span>
+  <span><a href="#inicio">Inicio</a><a href="#contacto">Contacto</a><a href="https://www.juanjoclausell.com/aviso-legal/">Aviso legal</a></span>
+</div></footer>
+
+<dialog id="lb" aria-label="Foto ampliada"><form method="dialog"><button aria-label="Cerrar">×</button></form><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
+
+<script>
+{
+  const sets={
+    ama:[
+      ['ama-lukla.jpg','Aterrizaje en Lukla'],
+      ['ama-noche.jpg','Ascenso nocturno'],
+      ['ama-estrellas.jpg','El Ama Dablam bajo las estrellas'],
+      ['ama-campamento.jpg','Campamento en la arista'],
+      ['ama-khata.jpg','Bienvenida con khata en una casa sherpa'],
+      ['ama-cumbre.jpg','Banderas de oración en la cumbre']
+    ],
+    ano:[
+      ['anori-pilotaje.jpg','Pilotando el trineo de viento desde la tienda'],
+      ['anori-dye3.jpg','Llegada a la base DYE-3'],
+      ['anori-barra.jpg','A los mandos de la cometa'],
+      ['anori-campamento-noche.jpg','Campamento al caer la tarde'],
+      ['anori-trineo.jpg','El trineo-campamento sobre el casquete polar'],
+      ['anori-campamento.jpg','Parada en el hielo con niebla'],
+      ['anori-nunatak.jpg','Campamento junto al nunatak']
+    ]
+  };
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const lb=document.getElementById('lb'),li=document.getElementById('lb-img'),lc=document.getElementById('lb-cap');
+  document.querySelectorAll('.track[data-set]').forEach(track=>{
+    const fotos=sets[track.dataset.set];
+    track.innerHTML=fotos.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(c)}"><img src="img/${f}" alt="${esc(c)}"></button>`).join('');
+    const step=d=>{const w=track.querySelector('button')?.offsetWidth||400;track.scrollBy({left:d*(w+14),behavior:'smooth'})};
+    track.closest('.wrap').querySelectorAll('.btns button').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.dir)));
+    track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+    track.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [f,c]=fotos[+b.dataset.i];li.src='img/'+f;li.alt=c;lc.textContent=c;try{lb.showModal()}catch(_){}});
+  });
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  const form=document.getElementById('form'),msg=document.getElementById('msg');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=form.nombre.value.trim(),m=form.email.value.trim(),ok=document.getElementById('f-ok').checked;
+    if(!n||!/^\S+@\S+\.\S+$/.test(m)){msg.textContent='Escribe tu nombre y un correo electrónico válido.';return}
+    if(!ok){msg.textContent='Marca la casilla de consentimiento para poder enviarlo.';return}
+    const body='Nombre: '+n+'\nCorreo: '+m+'\n\n'+form.mensaje.value.trim();
+    location.href='mailto:jclaugam@hotmail.com?subject='+encodeURIComponent('Contacto web – '+n)+'&body='+encodeURIComponent(body);
+    msg.textContent='Gracias, '+n+'. Se abrirá tu programa de correo con el mensaje listo para enviar. Si no se abre, escríbenos directamente a jclaugam@hotmail.com.';
+  });
+}
+</script>
+</body>
+</html>
